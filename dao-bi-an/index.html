@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="vi"><head><base href="/game-3-anh-em/"><script>
+if(location.hostname==='biti1903.github.io'&&location.pathname!=='/dao-bi-an/'&&!navigator.userAgent.includes('Anh3Android/')){
+ history.replaceState(history.state,'','/dao-bi-an/'+location.search+location.hash)
+}
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đảo Bí Ẩn</title>
 <meta name="description" content="Khám phá Đảo Bí Ẩn, trồng cây, nuôi cá, chăm Pet và rủ bạn cùng chơi.">
 <meta name="application-name" content="Đảo Bí Ẩn"><meta name="apple-mobile-web-app-title" content="Đảo Bí Ẩn">
@@ -7,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/game-3-anh-em/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/game-3-anh-em/app/anh3-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./app/anh3-180.png">
 <link rel="canonical" href="https://biti1903.github.io/dao-bi-an/">
 <meta property="og:title" content="Đảo Bí Ẩn">
 <meta property="og:description" content="Khám phá Đảo Bí Ẩn, trồng cây, nuôi cá, chăm Pet và rủ bạn cùng chơi.">
@@ -27,5 +31,19 @@
 <meta name="twitter:description" content="Khám phá Đảo Bí Ẩn, trồng cây, nuôi cá, chăm Pet và rủ bạn cùng chơi.">
 <meta name="twitter:image" content="https://biti1903.github.io/game-3-anh-em/art/3-anh-em.jpg?v=daobian1">
 <meta name="twitter:image:alt" content="Đảo Bí Ẩn · Hai bạn nữ và một bạn nam chibi trên mây">
-<script>location.replace('/game-3-anh-em/'+location.search+location.hash)</script>
-</head><body><a href="/game-3-anh-em/">Vào Đảo Bí Ẩn</a></body></html>
+<link rel="icon" type="image/png" sizes="192x192" href="./app/anh3-192.png">
+<link rel="preload" as="image" href="art/loading-island.webp" fetchpriority="high">
+</head><body>
+<div id="boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#168ded;color:white;font:bold 18px system-ui">
+ <p>Đang vào đảo…</p><button hidden onclick="location.reload()">Thử lại</button>
+</div>
+<script type="module">
+const screen=document.getElementById('boot');
+try{await import('./launch.js')}catch(error){
+ console.error(error);
+ document.body.replaceChildren(screen);
+ screen.querySelector('p').textContent='Chưa tải được game. Kiểm tra kết nối rồi thử lại nhé.';
+ screen.querySelector('button').hidden=false
+}
+</script>
+</body></html>
